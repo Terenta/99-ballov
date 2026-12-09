@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Развитие и найм медийных преподавателей — 99 баллов × ГК «Просвещение»</title>
+  <style>
+    @font-face { font-family: 'Inter'; src: url('assets/brand/Inter-400.woff') format('woff'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('assets/brand/Inter-500.woff') format('woff'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('assets/brand/Inter-600.woff') format('woff'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('assets/brand/Inter-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    :root {
+      /* 99 ballov strict neutral base */
+      --canvas: #EFF1F4;
+      --paper: #FFFFFF;
+      --ink: #1C1C1C;
+      --text: #3A3A3D;
+      --muted: #6C6C72;
+      --line: #E6E6EA;
+      --accent-blue: #0062CC;
+
+      /* Calm rounded surfaces */
+      --gray-bg: #F5F5F7;
+      --green-bg: #E8F2D5;
+      --green-ink: #27481C;
+      --red-bg: #FAE6E7;
+      --red-ink: #7B3137;
+      --lilac: #EDDCFF;
+      --lilac-soft: #F5ECFF;
+      --lilac-ink: #3E2661;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+    ::selection { background: var(--lilac); color: var(--ink); }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    /* ================= VIEWPORT & 1600x900 DECK ================= */
+    .viewport {
+      height: calc(100dvh - 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 18px 24px 10px;
+    }
+    .viewport:focus { outline: none; }
+    .frame { position: relative; flex: none; }
+    .deck {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      transform-origin: top left;
+      background: var(--paper);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 64px rgba(28, 28, 28, .08);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 42px 64px 40px;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    /* ================= ULTRA-CLEAN TOP BRAND LINE ================= */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+      margin-bottom: 24px;
+      flex: none;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo-99 { height: 22px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 20px; background: var(--line); }
+    .brand-prosv {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .brand-prosv img { height: 21px; width: 21px; display: block; }
+
+    /* ================= TYPOGRAPHY & BASE PRIMITIVES ================= */
+    .slide-head {
+      flex: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    h2 {
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -.038em;
+      color: var(--ink);
+    }
+    .hl {
+      background: var(--lilac);
+      border-radius: 12px;
+      padding: 0 .14em .04em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .lead {
+      margin-top: 10px;
+      font-size: 20px;
+      line-height: 1.42;
+      color: var(--muted);
+      max-width: 1120px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 28px 32px;
+      background: var(--gray-bg);
+      color: var(--text);
+    }
+    .card.is-green { background: var(--green-bg); }
+    .card.is-red { background: var(--red-bg); }
+    .card.is-lilac { background: var(--lilac-soft); }
+    .card.is-white { background: #FFFFFF; border: 1px solid var(--line); }
+    .card strong { color: var(--ink); font-weight: 600; }
+
+    .kicker {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .card.is-green .kicker { color: var(--green-ink); }
+    .card.is-red .kicker { color: var(--red-ink); }
+    .card.is-lilac .kicker { color: var(--lilac-ink); }
+
+    .card h3 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .card.is-green h3 { color: var(--green-ink); }
+    .card.is-red h3 { color: var(--red-ink); }
+    .card.is-lilac h3 { color: var(--lilac-ink); }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      font-size: 18px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+    .list > li {
+      position: relative;
+      padding-left: 20px;
+    }
+    .list > li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: .35;
+    }
+    .card.is-green .list > li::before { background: var(--green-ink); opacity: .6; }
+    .card.is-red .list > li::before { background: var(--red-ink); opacity: .6; }
+    .card.is-lilac .list > li::before { background: var(--lilac-ink); opacity: .6; }
+    .list strong { color: var(--ink); font-weight: 600; }
+
+    .sheet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 18px;
+      border-radius: 999px;
+      background: var(--gray-bg);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex: none;
+      transition: background .15s ease;
+    }
+    .sheet-link:hover { background: var(--lilac-soft); }
+    .arrow-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .table-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15.5px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table thead th {
+      padding: 12px 18px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gray-bg);
+    }
+    .data-table thead th.num,
+    .data-table tbody td.num { text-align: right; white-space: nowrap; }
+    .data-table tbody th,
+    .data-table tbody td {
+      padding: 13px 18px;
+      text-align: left;
+      vertical-align: middle;
+      border-top: 1px solid #EFEFF2;
+      color: var(--text);
+    }
+    .data-table tbody th { font-weight: 600; color: var(--ink); }
+    .data-table tbody tr.is-green th,
+    .data-table tbody tr.is-green td { background: #F1F7E5; }
+    .data-table tbody tr.is-lilac th,
+    .data-table tbody tr.is-lilac td { background: var(--lilac-soft); }
+
+    /* ================= SLIDE 01: COVER (CLEAN + 3D MASCOT) ================= */
+    .cover-hero {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      padding: 72px 72px 64px;
+      border-radius: 34px;
+      background: var(--gray-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-orbit {
+      position: absolute;
+      right: -70px;
+      top: -55px;
+      width: 720px;
+      height: 720px;
+      pointer-events: none;
+      opacity: .95;
+    }
+    .cover-spark {
+      position: absolute;
+      right: 60px;
+      top: 52px;
+      width: 66px;
+      height: 66px;
+      pointer-events: none;
+    }
+    .cover-mascot {
+      position: absolute;
+      right: 78px;
+      bottom: 48px;
+      width: 410px;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 28px 46px rgba(62, 38, 97, .18));
+    }
+    .cover-main {
+      position: relative;
+      z-index: 2;
+      margin-top: 56px;
+      max-width: 900px;
+    }
+    .cover-title {
+      font-size: 84px;
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -.048em;
+      color: var(--ink);
+    }
+    .cover-sub {
+      position: relative;
+      z-index: 2;
+      max-width: 690px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ================= SLIDE 02: GOALS & ECONOMIC EFFECT ================= */
+    .s2-thesis {
+      margin-top: 18px;
+      padding: 18px 26px;
+      border-radius: 20px;
+      background: var(--lilac-soft);
+      font-size: 18.5px;
+      line-height: 1.44;
+      color: var(--lilac-ink);
+      flex: none;
+    }
+    .s2-thesis strong { color: var(--lilac-ink); font-weight: 700; }
+
+    .s2-effects {
+      margin-top: 20px;
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .s2-card {
+      padding: 28px 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .s2-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .card.is-green .s2-num { color: var(--green-ink); }
+    .s2-card h3 { font-size: 26px; margin-bottom: 16px; letter-spacing: -.028em; }
+    .s2-card .list { font-size: 18px; line-height: 1.46; gap: 12px; }
+
+    .s2-timeline {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      flex: none;
+    }
+    .s2-phase {
+      border-radius: 22px;
+      padding: 24px 26px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+    }
+    .s2-phase.is-target {
+      background: var(--gray-bg);
+      border-color: transparent;
+    }
+    .s2-phase-time {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-phase.is-target .s2-phase-time { color: var(--ink); }
+    .s2-phase h4 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.022em;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .s2-phase p { font-size: 16.5px; line-height: 1.44; color: var(--text); }
+
+    /* ================= SLIDE 03: MARKET ANALYSIS ================= */
+    .s3-cards {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      flex: none;
+    }
+    .s3-metric {
+      border-radius: 22px;
+      padding: 18px 22px 16px;
+      background: var(--green-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      font-variant-numeric: tabular-nums;
+    }
+    .s3-metric.is-red { background: var(--red-bg); }
+    .s3-m-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .s3-m-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .s3-m-rev { font-size: 14.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+    .s3-m-delta {
+      margin-top: 8px;
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      color: var(--green-ink);
+    }
+    .s3-metric.is-red .s3-m-delta { color: var(--red-ink); }
+    .s3-m-bar {
+      margin-top: 10px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .65);
+      overflow: hidden;
+    }
+    .s3-m-fill { height: 100%; border-radius: 999px; background: var(--green-ink); opacity: .78; }
+    .s3-metric.is-red .s3-m-fill { background: var(--red-ink); opacity: .78; }
+    .s3-m-note { margin-top: 10px; font-size: 13.5px; line-height: 1.38; color: var(--text); }
+    .s3-source {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+      flex: none;
+    }
+
+    .s3-bottom {
+      margin-top: 18px;
+      flex: none;
+      display: grid;
+      grid-template-columns: 1.38fr .62fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .s3-insights {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .s3-insight {
+      border-radius: 22px;
+      padding: 20px 26px 22px;
+      background: var(--gray-bg);
+    }
+    .s3-insight h4 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .s3-insight p { font-size: 16.8px; line-height: 1.46; color: var(--text); }
+
+    .s3-reels-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-self: start;
+    }
+    .s3-reels-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .reel-frame {
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1C1C1C;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      box-shadow: 0 8px 24px rgba(28, 28, 28, .08);
+    }
+    .reel-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ================= SLIDE 04: CONTENT STRATEGY & NEOFAMILY SHOWCASE ================= */
+    .s4-layout {
+      margin-top: 22px;
+      flex: none;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .s4-case {
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 24px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 36px rgba(28, 28, 28, .04);
+    }
+    .s4-case-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .s4-case-kicker { font-size: 13px; font-weight: 600; color: var(--green-ink); margin-bottom: 3px; }
+    .s4-case-title { font-size: 26px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
+    .s4-case-badge {
+      padding: 10px 18px;
+      border-radius: 18px;
+      background: var(--green-bg);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .s4-case-badge strong { display: block; font-size: 28px; line-height: 1.05; color: var(--green-ink); letter-spacing: -.03em; }
+    .s4-case-badge span { font-size: 13px; font-weight: 600; color: #3B5530; }
+
+    .s4-media-pair {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .s4-fig { margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .s4-fig figcaption { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .s4-frame {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--gray-bg);
+      aspect-ratio: 16 / 10.2;
+    }
+    .s4-frame img,
+    .s4-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .s4-case .list { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.44; gap: 10px; }
+
+    .s4-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s4-ailab {
+      flex: none;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 215px;
+      gap: 18px;
+      align-items: center;
+    }
+    .s4-ailab h3 { font-size: 23px; margin-bottom: 10px; }
+    .s4-ailab p { font-size: 16.5px; line-height: 1.46; color: var(--text); }
+    .s4-ailab-stat {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .s4-ailab img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(0 10px 22px rgba(28, 28, 28, .1));
+    }
+
+    .s4-funnel {
+      padding: 20px 26px 22px;
+      flex: none;
+    }
+    .s4-funnel h3 { font-size: 21px; margin-bottom: 12px; }
+    .s4-flow-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .s4-flow-box {
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--gray-bg);
+    }
+    .s4-flow-box strong { display: block; font-size: 15.5px; color: var(--ink); margin-bottom: 3px; }
+    .s4-flow-box span { font-size: 14px; color: var(--muted); }
+    .s4-flow-arrow { text-align: center; font-size: 20px; color: var(--ink); opacity: .45; font-weight: 700; }
+
+    .s4-std {
+      padding: 18px 26px;
+      border-radius: 22px;
+      background: var(--lilac-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex: none;
+    }
+    .s4-std strong { display: block; font-size: 16.5px; color: var(--lilac-ink); margin-bottom: 3px; }
+    .s4-std span { font-size: 15px; line-height: 1.4; color: var(--lilac-ink); opacity: .9; }
+
+    /* ================= SLIDE 05: MARKET MOTIVATION VARIANTS vs A/B TEST ================= */
+    .s5-market-wrap {
+      margin-top: 18px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 18px 26px 20px;
+      flex: none;
+    }
+    .s5-band-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .s5-market-grid {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .s5-tier {
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .s5-tier.is-top { background: var(--lilac-soft); }
+    .s5-tier-left span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    .s5-tier.is-top .s5-tier-left span { color: var(--lilac-ink); }
+    .s5-tier-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s5-tier.is-top .s5-tier-val { color: var(--lilac-ink); }
+    .s5-tier-right { text-align: right; font-size: 14px; line-height: 1.38; color: var(--text); max-width: 260px; }
+    .s5-tier-arrow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .s5-tier-arrow b { display: block; font-size: 22px; color: var(--ink); opacity: .45; }
+
+    .s5-ab-label {
+      margin-top: 18px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex: none;
+    }
+    .s5-ab {
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .s5-ab-card {
+      padding: 24px 30px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .s5-ab-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(28, 28, 28, .08);
+    }
+    .s5-ab-head h3 { margin: 0; font-size: 25px; }
+    .s5-ab-count {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .card.is-green .s5-ab-count { color: var(--green-ink); }
+    .s5-ab-card .list { font-size: 17.5px; line-height: 1.44; gap: 12px; }
+
+    .s5-footer {
+      margin-top: 14px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      color: var(--text);
+      flex: none;
+    }
+    .s5-footer strong { color: var(--ink); font-weight: 700; }
+
+    /* ================= SLIDE 06: MACRO ORG STRUCTURE (+ IN-HOUSE vs HIRING) ================= */
+    .s6-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      flex: none;
+    }
+    .s6-leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .s6-leg-pill.is-in {
+      background: var(--green-bg);
+      color: var(--green-ink);
+    }
+    .s6-leg-pill.is-hire {
+      background: var(--lilac-soft);
+      color: var(--lilac-ink);
+      border: 1.5px dashed #A77EE0;
+    }
+    .s6-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .s6-dot.is-in { background: var(--green-ink); }
+    .s6-dot.is-hire { background: #7444B8; }
+
+    .s6-macro {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 44px 344px 44px 1fr;
+      align-items: stretch;
+      flex: none;
+    }
+    .s6-block {
+      border-radius: 24px;
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .s6-block.is-green { background: var(--green-bg); }
+    .s6-block.is-gray { background: var(--gray-bg); }
+    .s6-block.is-hub {
+      background: var(--lilac-soft);
+      border: 2px dashed #A77EE0;
+      text-align: center;
+      align-items: center;
+    }
+    .s6-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s6-block-role { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .s6-block.is-green .s6-block-role { color: var(--green-ink); }
+    .s6-block.is-hub .s6-block-role { color: var(--lilac-ink); }
+    .s6-block h3 { font-size: 23px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); margin: 2px 0 0; }
+    .s6-block.is-hub h3 { color: var(--lilac-ink); font-size: 24px; margin: 0; }
+    .s6-hub-sub { font-size: 14.5px; line-height: 1.38; color: var(--lilac-ink); }
+
+    .s6-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex: none;
+    }
+    .s6-tag.is-in { background: rgba(255, 255, 255, .86); color: var(--green-ink); }
+    .s6-tag.is-hire { background: #FFFFFF; color: var(--lilac-ink); border: 1.5px dashed #A77EE0; }
+
+    .s6-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s6-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .92);
+      border: 1.5px solid rgba(39, 72, 28, .18);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .s6-chip.is-hire {
+      background: #FFFFFF;
+      border: 1.5px dashed #A77EE0;
+      color: var(--lilac-ink);
+    }
+    .s6-chip-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: .75;
+    }
+    .s6-conn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--ink);
+      opacity: .45;
+      font-weight: 600;
+    }
+
+    .s6-table-title {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--lilac-ink);
+      flex: none;
+    }
+    .s6-table { margin-top: 0; flex: none; }
+    .s6-table .data-table tbody th,
+    .s6-table .data-table tbody td { padding: 12px 18px; font-size: 15.2px; }
+    .s6-budget-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .s6-total {
+      padding: 13px 22px;
+      border-radius: 18px;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      font-size: 16.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+    .s6-teachers-fot {
+      padding: 13px 22px;
+      border-radius: 18px;
+      background: var(--gray-bg);
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.36;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .s6-teachers-fot strong { color: var(--ink); }
+    .s6-note-small { font-size: 12.8px; color: var(--muted); white-space: nowrap; }
+    .s6-merge-note {
+      margin-top: 12px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: var(--lilac-soft);
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--lilac-ink);
+      flex: none;
+    }
+    .s6-merge-note strong { color: var(--lilac-ink); font-weight: 700; }
+
+    /* ================= SLIDE 07: TWO-STAGE CONTRACT & MOTIVATION (ULTRA-CLEAN TABLE) ================= */
+    .s7-table-wrap {
+      margin-top: 22px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      flex: none;
+    }
+    .s7-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .s7-table thead th {
+      padding: 18px 26px;
+      text-align: left;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      background: var(--gray-bg);
+    }
+    .s7-table thead th.is-param { width: 19%; font-size: 14px; color: var(--muted); font-weight: 600; }
+    .s7-table thead th.is-stage2 { background: var(--green-bg); color: var(--green-ink); }
+    .s7-table thead th small {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .s7-table thead th.is-stage2 small { color: var(--green-ink); opacity: .85; }
+    .s7-table tbody th,
+    .s7-table tbody td {
+      padding: 20px 26px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 17.5px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+    .s7-table tbody th { font-weight: 600; color: var(--muted); font-size: 15.5px; text-align: left; }
+    .s7-table tbody td strong { color: var(--ink); font-weight: 600; }
+    .s7-table tbody td.is-stage2 { background: #FAFDF5; }
+
+    .s7-formula {
+      margin-top: 22px;
+      flex: none;
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      align-items: stretch;
+    }
+    .s7-pill-card {
+      border-radius: 22px;
+      background: var(--gray-bg);
+      padding: 24px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .s7-pill-card.is-green { background: var(--green-bg); }
+    .s7-pill-num { font-size: 30px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .s7-pill-card.is-green .s7-pill-num { color: var(--green-ink); }
+    .s7-pill-card p { font-size: 16px; line-height: 1.4; color: var(--text); }
+    .s7-plus {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .s7-foot {
+      margin-top: 16px;
+      font-size: 14.5px;
+      color: var(--muted);
+      flex: none;
+    }
+
+    /* ================= NEW SLIDE: MOTIVATION & GRADES ================= */
+    .sm-table-wrap {
+      margin-top: 20px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      flex: none;
+    }
+    .sm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+      line-height: 1.44;
+      font-variant-numeric: tabular-nums;
+    }
+    .sm-table thead th {
+      padding: 16px 22px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gray-bg);
+    }
+    .sm-table tbody th,
+    .sm-table tbody td {
+      padding: 24px 22px;
+      text-align: left;
+      vertical-align: middle;
+      border-top: 1px solid #EFEFF2;
+      color: var(--text);
+    }
+    .sm-table tbody th { font-weight: 700; color: var(--ink); font-size: 19px; white-space: nowrap; }
+    .sm-table tbody tr.is-top th,
+    .sm-table tbody tr.is-top td { background: #F1F7E5; }
+    .sm-pct {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gray-bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .sm-table tbody tr.is-top .sm-pct { background: var(--green-bg); color: var(--green-ink); }
+
+    .sm-bottom {
+      margin-top: 18px;
+      flex: none;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .sm-box {
+      border-radius: 24px;
+      padding: 22px 26px 24px;
+      background: var(--gray-bg);
+    }
+    .sm-box.is-white { background: #FFFFFF; border: 1px solid var(--line); }
+    .sm-box-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .sm-evo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.8px;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+    .sm-evo-table thead th {
+      padding: 0 10px 9px 0;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .sm-evo-table thead th.num,
+    .sm-evo-table tbody td.num { text-align: right; padding-right: 0; white-space: nowrap; }
+    .sm-evo-table tbody td {
+      padding: 11px 10px 11px 0;
+      border-bottom: 1px solid #EFEFF2;
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .sm-evo-table tbody tr:last-child td { border-bottom: 0; padding-bottom: 2px; }
+    .sm-evo-table strong { color: var(--ink); font-weight: 600; }
+    .sm-evo-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .sm-kpi-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 11px;
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .sm-kpi-list li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .sm-kpi-n {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .sm-kpi-list strong { color: var(--ink); font-weight: 600; }
+
+    /* ================= NEW SLIDE: PROJECT ECONOMICS (2027-2030) ================= */
+    .se-kpis {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      flex: none;
+    }
+    .se-kpi {
+      border-radius: 20px;
+      padding: 16px 20px 15px;
+      background: var(--gray-bg);
+      font-variant-numeric: tabular-nums;
+    }
+    .se-kpi.is-green { background: var(--green-bg); }
+    .se-kpi.is-lilac { background: var(--lilac-soft); }
+    .se-kpi-val {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      color: var(--ink);
+    }
+    .se-kpi.is-green .se-kpi-val { color: var(--green-ink); }
+    .se-kpi.is-lilac .se-kpi-val { color: var(--lilac-ink); }
+    .se-kpi-lbl {
+      margin-top: 6px;
+      font-size: 13.2px;
+      line-height: 1.36;
+      color: var(--text);
+    }
+    .se-kpi.is-green .se-kpi-lbl { color: #3B5530; }
+    .se-kpi.is-lilac .se-kpi-lbl { color: #563E7A; }
+
+    .se-main {
+      margin-top: 16px;
+      flex: none;
+      display: grid;
+      grid-template-columns: 1.24fr .76fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .se-pnl-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .se-pnl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+    .se-pnl thead th {
+      padding: 10.5px 12px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gray-bg);
+      white-space: nowrap;
+    }
+    .se-pnl thead th:first-child { text-align: left; padding-left: 16px; }
+    .se-pnl thead th:last-child { padding-right: 16px; }
+    .se-pnl tbody th,
+    .se-pnl tbody td {
+      padding: 10.5px 12px;
+      text-align: right;
+      border-top: 1px solid #EFEFF2;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .se-pnl tbody th { text-align: left; padding-left: 16px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .se-pnl tbody td:last-child { padding-right: 16px; }
+    .se-pnl tbody tr.is-strong th,
+    .se-pnl tbody tr.is-strong td { font-weight: 700; color: var(--ink); }
+    .se-pnl tbody tr.is-green th,
+    .se-pnl tbody tr.is-green td { background: #F1F7E5; font-weight: 700; color: var(--green-ink); }
+    .se-pnl tbody td.is-neg { color: var(--red-ink); }
+
+    .se-channels {
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 16px 20px 18px;
+    }
+    .se-ch-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .se-ch-list {
+      display: grid;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .se-ch-row { display: grid; gap: 4px; }
+    .se-ch-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.8px;
+    }
+    .se-ch-head span { color: var(--ink); font-weight: 500; }
+    .se-ch-head strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .se-ch-head small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+    .se-ch-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gray-bg);
+      overflow: hidden;
+    }
+    .se-ch-fill { height: 100%; border-radius: 999px; background: #A9CD7C; }
+    .se-ch-fill.is-cross { background: var(--lilac); }
+    .se-ch-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12.8px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .se-ch-note strong { color: var(--ink); }
+
+    .se-foot {
+      margin-top: 14px;
+      flex: none;
+    }
+    .se-foot-card {
+      border-radius: 18px;
+      padding: 14px 22px;
+      background: var(--gray-bg);
+      font-size: 14.8px;
+      line-height: 1.42;
+      color: var(--text);
+    }
+    .se-foot-card strong { color: var(--ink); font-weight: 600; }
+    .se-pnl td small { color: var(--muted); font-weight: 500; margin-left: 3px; font-size: 12px; }
+
+    /* ================= SLIDE 08: SOCIAL CHANNELS & CONTENT RIGHTS (ULTRA-CLEAN) ================= */
+    .s8-sec-label {
+      margin-top: 18px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex: none;
+    }
+    .s8-choice {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 18px;
+      flex: none;
+    }
+    .s8-opt {
+      border-radius: 22px;
+      padding: 20px 26px 22px;
+      background: var(--gray-bg);
+    }
+    .s8-opt.is-chosen { background: var(--green-bg); }
+    .s8-opt-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19.5px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .s8-opt.is-chosen .s8-opt-head { color: var(--green-ink); }
+    .s8-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex: none;
+    }
+    .s8-mark.is-no { background: var(--red-bg); color: var(--red-ink); }
+    .s8-mark.is-yes { background: var(--green-ink); color: #FFFFFF; }
+    .s8-opt p { font-size: 15.8px; line-height: 1.44; color: var(--text); }
+    .s8-opt p + p { margin-top: 7px; }
+    .s8-opt strong { color: var(--ink); font-weight: 600; }
+
+    .s8-split {
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .s8-pane {
+      border-radius: 24px;
+      padding: 24px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .s8-pane.is-gray { background: var(--gray-bg); }
+    .s8-pane.is-white { background: #FFFFFF; border: 1.5px solid #D8D8DF; }
+    .s8-pane-num { font-size: 13.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .s8-pane h3 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); margin-bottom: 14px; }
+    .s8-pane .list { font-size: 17.5px; line-height: 1.45; gap: 12px; }
+
+    /* ================= SLIDE 09: WIDE OUTREACH & DATABASE 671 ================= */
+    .s9-funnel {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      flex: none;
+    }
+    .s9-step {
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: var(--gray-bg);
+    }
+    .s9-step.is-green { background: var(--green-bg); }
+    .s9-step-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .s9-step.is-green .s9-step-val { color: var(--green-ink); }
+    .s9-step-lbl { font-size: 13.5px; line-height: 1.38; color: var(--text); }
+
+    .s9-tables {
+      margin-top: 18px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 20px;
+      min-height: 0;
+    }
+    .s9-col { display: flex; flex-direction: column; min-height: 0; }
+    .s9-col-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .s9-aud .data-table tbody th { white-space: nowrap; padding: 14px 16px; font-size: 14.5px; }
+    .s9-aud .data-table tbody td { padding: 14px 16px; font-size: 14.5px; }
+    .s9-subj .data-table thead th { padding: 8px 14px; font-size: 12px; }
+    .s9-subj .data-table tbody th,
+    .s9-subj .data-table tbody td { padding: 6.5px 14px; font-size: 13.8px; }
+    .s9-cap { margin-top: 10px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+    .bar-cell { display: flex; align-items: center; gap: 10px; }
+    .mini-bar { height: 7px; border-radius: 999px; background: var(--lilac); flex: none; }
+    tr.is-green .mini-bar { background: #89B45A; }
+
+    /* ================= SLIDE 10: STATUS & 5 STEPS ================= */
+    .s10-done {
+      margin-top: 18px;
+      border-radius: 22px;
+      background: var(--green-bg);
+      padding: 18px 26px;
+      display: grid;
+      grid-template-columns: 190px repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: center;
+      flex: none;
+    }
+    .s10-done-title { font-size: 18px; font-weight: 700; color: var(--green-ink); line-height: 1.25; }
+    .s10-done-item { font-size: 15.5px; line-height: 1.4; color: var(--text); }
+    .s10-done-item strong { color: var(--ink); }
+
+    .s10-steps {
+      margin-top: 18px;
+      flex: none;
+      display: grid;
+      gap: 12px;
+    }
+    .s10-row {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 18px 24px;
+      display: grid;
+      grid-template-columns: 56px 340px minmax(0, 1fr) 210px;
+      gap: 20px;
+      align-items: center;
+    }
+    .s10-row.is-launch { background: var(--gray-bg); border-color: transparent; }
+    .s10-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--gray-bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .s10-row.is-launch .s10-num { background: var(--green-bg); color: var(--green-ink); }
+    .s10-row h4 { font-size: 18.5px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); line-height: 1.25; }
+    .s10-row p { font-size: 16px; line-height: 1.4; color: var(--text); }
+    .s10-when { text-align: right; font-size: 15px; font-weight: 600; color: var(--muted); }
+    .s10-row.is-launch .s10-when { color: var(--green-ink); }
+
+    /* ================= SLIDE 11: ROADMAP & DECISIONS ================= */
+    .rm-card {
+      margin-top: 20px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 18px 24px 12px;
+      flex: none;
+    }
+    .rm-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .rm-col-task { width: 44%; }
+    .rm-col-week { width: 14%; }
+    .rm-table thead th {
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--gray-bg);
+    }
+    .rm-table thead th:first-child { text-align: left; padding-left: 16px; border-radius: 12px 0 0 0; }
+    .rm-table thead th:last-child { border-radius: 0 12px 0 0; }
+    .rm-table tbody th {
+      padding: 11px 16px 11px 8px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .rm-table tbody tr:last-child th,
+    .rm-table tbody tr:last-child td { border-bottom: 0; }
+    .rm-table tbody td {
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      background-image: linear-gradient(to right, #ECECEF 1px, transparent 1px);
+      background-size: 25% 100%;
+      border-right: 1px solid #ECECEF;
+    }
+    .rm-track { position: relative; height: 34px; width: 100%; }
+    .rm-band {
+      position: absolute;
+      top: 12px;
+      left: calc(var(--rm-start) + 4px);
+      width: calc(var(--rm-width) - 8px);
+      height: 10px;
+      border-radius: 5px;
+      background: var(--lilac);
+    }
+    .rm-band.is-active { background: #A9CD7C; }
+    .rm-point {
+      position: absolute;
+      left: calc(var(--rm-start) + 10px);
+      top: 12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    .rm-point.is-finish {
+      border: none;
+      border-radius: 2px;
+      background: var(--ink);
+      transform: rotate(45deg);
+    }
+
+    .s11-decisions {
+      margin-top: 22px;
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .s11-card {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .s11-card h3 { font-size: 22px; margin-bottom: 10px; }
+    .s11-card p { font-size: 17px; line-height: 1.44; color: var(--text); }
+
+    /* ================= SLIDE 13: APPROVALS ================= */
+    .s13-grid {
+      margin-top: 26px;
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .s13-card {
+      border-radius: 28px;
+      padding: 34px 38px 36px;
+      background: var(--gray-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .s13-card.is-lilac {
+      background: var(--lilac-soft);
+    }
+    .s13-card.is-green {
+      background: var(--green-bg);
+    }
+    .s13-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .s13-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .s13-card.is-lilac .s13-num { color: var(--lilac-ink); }
+    .s13-card.is-green .s13-num { color: var(--green-ink); }
+    .s13-tag {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .s13-card.is-lilac .s13-tag { color: var(--lilac-ink); opacity: .78; }
+    .s13-card.is-green .s13-tag { color: var(--green-ink); opacity: .78; }
+    .s13-card h3 {
+      font-size: 29px;
+      line-height: 1.16;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .s13-card.is-lilac h3 { color: var(--lilac-ink); }
+    .s13-card.is-green h3 { color: var(--green-ink); }
+    .s13-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .s13-role {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--lilac-ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .s13-card .list {
+      font-size: 18.5px;
+      line-height: 1.48;
+      gap: 14px;
+    }
+    .s13-foot {
+      margin-top: 22px;
+      flex: none;
+      border-radius: 20px;
+      background: var(--gray-bg);
+      padding: 18px 28px;
+      font-size: 17px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+    .s13-foot strong { color: var(--ink); font-weight: 600; }
+
+    /* ================= SLIDE 14: CLOSING / OUTREACH LAUNCH ================= */
+    .s14-hero {
+      position: relative;
+      flex: 1;
+      margin-top: 18px;
+      border-radius: 32px;
+      padding: 54px 66px 50px;
+      overflow: hidden;
+      background: var(--gray-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s14-scene {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 720px;
+      pointer-events: none;
+    }
+    .s14-top-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+    .s14-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--green-ink);
+      box-shadow: 0 2px 10px rgba(28, 28, 28, .04);
+    }
+    .s14-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #5FA634;
+      box-shadow: 0 0 0 4px var(--green-bg);
+      flex: none;
+    }
+    .s14-title {
+      margin-top: 34px;
+      font-size: 62px;
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -.042em;
+      color: var(--ink);
+    }
+    .s14-sub {
+      margin-top: 24px;
+      max-width: 660px;
+      font-size: 21.5px;
+      line-height: 1.48;
+      color: var(--text);
+      font-weight: 400;
+    }
+    .s14-sub strong { color: var(--ink); font-weight: 600; }
+    .s14-milestones {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 16.5px;
+      color: var(--muted);
+    }
+    .s14-ms {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .88);
+    }
+    .s14-ms strong { color: var(--ink); font-weight: 600; }
+    .s14-ms.is-now { background: var(--green-bg); color: var(--green-ink); }
+    .s14-ms.is-now strong { color: var(--green-ink); }
+    .s14-arrow { color: #B4B4BE; font-weight: 600; }
+
+    /* ================= TOOLBAR & OVERVIEW ================= */
+    .toolbar {
+      height: 56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+      user-select: none;
+    }
+    .toolbar button {
+      border: 1px solid #D9DCE2;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .toolbar button:hover:not(:disabled) { background: #F8F8FA; transform: translateY(-1px); }
+    .toolbar button:disabled { opacity: .35; cursor: default; }
+    .toolbar .arrow { padding: 6px 14px; font-size: 16px; line-height: 1.1; }
+    .hint { opacity: .75; margin: 0 4px; font-size: 12.5px; }
+    .toolbar[hidden], .exit-presentation[hidden], .overview-backdrop[hidden] { display: none; }
+
+    .exit-presentation {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 30;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid rgba(28, 28, 28, .15);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity .15s ease;
+    }
+    .exit-presentation:hover, .exit-presentation:focus-visible { opacity: 1; }
+
+    .overview-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(28, 28, 28, .42);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .overview-dialog {
+      width: min(860px, 100%);
+      max-height: 84vh;
+      overflow: auto;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 26px 28px;
+      box-shadow: 0 24px 72px rgba(28, 28, 28, .22);
+    }
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .overview-head h3 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+    .overview-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--gray-bg);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .overview-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .overview-item {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+    .overview-item:hover { background: var(--gray-bg); }
+    .overview-item.is-current { background: var(--lilac-soft); border-color: var(--lilac); }
+    .overview-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--gray-bg);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .overview-item.is-current .overview-num { background: var(--lilac); color: var(--lilac-ink); }
+    .overview-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+
+    @media screen {
+      body.presentation-mode { background: #1C1C1C; }
+      body.presentation-mode .viewport { height: 100dvh; padding: 0; }
+      body.presentation-mode .deck { border-radius: 0; box-shadow: none; }
+    }
+    @media (hover: none) { .exit-presentation { opacity: 1; } }
+    @media (max-width: 780px) {
+      .viewport { padding: 8px; }
+      .hint { display: none; }
+      .overview-list { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: 1600px 900px; margin: 0; }
+      body { background: #FFFFFF; overflow: visible; }
+      .viewport { display: block; height: auto; padding: 0; overflow: visible; }
+      .frame { width: auto !important; height: auto !important; }
+      .deck { position: static; transform: none !important; box-shadow: none; border-radius: 0; height: auto; overflow: visible; }
+      .slide { position: relative; display: flex !important; width: 1600px; height: 900px; break-after: page; page-break-after: always; }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .toolbar, .exit-presentation, .overview-backdrop { display: none !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport" aria-label="Презентация: Развитие и найм медийных преподавателей" tabindex="-1">
+    <div class="frame">
+      <div class="deck">
+
+        <!-- ==================== SLIDE 01: COVER ==================== -->
+        <section class="slide active" data-title="Развитие и найм медийных преподавателей" aria-label="Титульный слайд">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="cover-hero">
+            <svg class="cover-orbit" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+              <ellipse cx="256" cy="256" rx="220" ry="126" transform="rotate(32 256 256)" fill="#FFFFFF"/>
+            </svg>
+            <svg class="cover-spark" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+              <path d="M256 28C284 191 319 228 484 256C319 284 284 321 256 484C228 321 193 284 28 256C193 228 228 191 256 28Z" fill="#EDDCFF"/>
+            </svg>
+            <img class="cover-mascot" src="assets/brand/vol-1.png" alt="" aria-hidden="true">
+
+            <div class="cover-main">
+              <h1 class="cover-title">Развитие и найм<br><span class="hl">медийных</span> преподавателей</h1>
+            </div>
+
+            <p class="cover-sub">Системное расширение охвата и узнаваемости «99 баллов» в соцсетях через параллельный A/B-тест внутреннего развития и внешнего найма.</p>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 02: GOALS & ECONOMIC EFFECT ==================== -->
+        <section class="slide" data-title="Цели и экономический эффект" aria-label="Цели проекта и структура экономического эффекта">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Цели проекта и <span class="hl">экономический эффект</span></h2>
+            </div>
+          </div>
+
+          <div class="s2-thesis">
+            Сейчас почти вся выручка «99 баллов» приходит с <strong>брендового спроса</strong> — самой дешёвой и эффективной выручки. Масштабирование брендового спроса через медийных преподавателей означает <strong>масштабирование самой эффективной выручки</strong> к 2027–2028 уч. году.
+          </div>
+
+          <div class="s2-effects">
+            <div class="card s2-card">
+              <div class="s2-num">Эффект 01 · Краткосрочный актив на входе</div>
+              <h3>Монетизация текущей базы подписчиков</h3>
+              <ul class="list">
+                <li><strong>Готовая лояльная аудитория:</strong> преподаватель входит в проект со сформированным доверием своей базы.</li>
+                <li><strong>Прямой перевод в воронку:</strong> перенаправляем текущих подписчиков в каналы и продукты «99 баллов».</li>
+                <li><strong>Первичная выручка на старте:</strong> частичная окупаемость уже в первые месяцы (с учётом близости экзаменов и текущих групп).</li>
+              </ul>
+            </div>
+
+            <div class="card is-green s2-card">
+              <div class="s2-num">Эффект 02 · Долгосрочная ценность</div>
+              <h3>Мультипликатор эффективности маркетинга</h3>
+              <ul class="list">
+                <li><strong>Регулярный охватный контент:</strong> системный приток новой аудитории, которая ранее не знала о бренде.</li>
+                <li><strong>Рост брендового спроса:</strong> прямая подпитка самого высокомаржинального канала продаж «99 баллов».</li>
+                <li><strong>Снижение ДРР:</strong> последовательное удешевление привлечения и рост эффективности всего платного маркетинга.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s2-timeline">
+            <div class="s2-phase">
+              <div class="s2-phase-time">Зима 2026 · Окно найма</div>
+              <h4>Минимум конкуренции</h4>
+              <p>Вход дешевле сейчас — летом начинается массовый найм и резкий рост ставок.</p>
+            </div>
+            <div class="s2-phase">
+              <div class="s2-phase-time">1-е полугодие 2026 · Инвестиция</div>
+              <h4>Набор медийного капитала</h4>
+              <p>Инфраструктурная инвестиция в контент, пока чеки перед экзаменами сезонно снижаются.</p>
+            </div>
+            <div class="s2-phase is-target">
+              <div class="s2-phase-time">2027–2028 уч. год · Масштаб</div>
+              <h4>Основная монетизация</h4>
+              <p>Выход на целевую выручку за счёт масштабированного брендового спроса и низкого ДРР.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 03: MARKET ANALYSIS ==================== -->
+        <section class="slide" data-title="Анализ рынка: медийность как фактор роста" aria-label="Анализ рынка: медийность как фактор роста">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">Медийность</span> — главный фактор роста рынка</h2>
+              <p class="lead">Наибольшие темпы роста показывают школы на органическом трафике преподавателей; классические модели без медийных лиц стагнируют.</p>
+            </div>
+          </div>
+
+          <div class="s3-cards">
+            <div class="s3-metric">
+              <div>
+                <div class="s3-m-top"><span class="s3-m-name">100балльный репетитор</span><span class="s3-m-rev">1,572 млрд ₽</span></div>
+                <div class="s3-m-delta">+69,4%</div>
+                <div class="s3-m-bar"><div class="s3-m-fill" style="width: 100%;"></div></div>
+              </div>
+              <div class="s3-m-note">Низкий ДРР за счёт органического трафика преподавателей</div>
+            </div>
+
+            <div class="s3-metric">
+              <div>
+                <div class="s3-m-top"><span class="s3-m-name">Школково</span><span class="s3-m-rev">470 млн ₽</span></div>
+                <div class="s3-m-delta">+63,2%</div>
+                <div class="s3-m-bar"><div class="s3-m-fill" style="width: 91%;"></div></div>
+              </div>
+              <div class="s3-m-note">Сильный личный бренд преподавателей и потоковые вебинары</div>
+            </div>
+
+            <div class="s3-metric">
+              <div>
+                <div class="s3-m-top"><span class="s3-m-name">ЕГЭLand</span><span class="s3-m-rev">620 млн ₽</span></div>
+                <div class="s3-m-delta">+51,2%</div>
+                <div class="s3-m-bar"><div class="s3-m-fill" style="width: 74%;"></div></div>
+              </div>
+              <div class="s3-m-note">Привлечение лидов через личные соцсети преподавателей</div>
+            </div>
+
+            <div class="s3-metric is-red">
+              <div>
+                <div class="s3-m-top"><span class="s3-m-name">MAXIMUM Education</span><span class="s3-m-rev">624 млн ₽</span></div>
+                <div class="s3-m-delta">+2,6%</div>
+                <div class="s3-m-bar"><div class="s3-m-fill" style="width: 6%;"></div></div>
+              </div>
+              <div class="s3-m-note">Контрастный пример: модель без ставки на медийных преподавателей</div>
+            </div>
+          </div>
+
+          <div class="s3-source">Источник: SmartRanking · выручка и динамика год к году (II квартал 2026 года)</div>
+
+          <div class="s3-bottom">
+            <div class="s3-insights">
+              <div class="s3-insight">
+                <h4>Экономика лидеров сегмента</h4>
+                <p>Преобладающая часть лидов поступает из соцсетей преподавателей — это позволяет удерживать <strong>низкий ДРР</strong> даже при высоких затратах на ФОТ самих преподавателей. Один специалист ведёт предметное направление на тысячи учеников в вебинарном формате, совмещая обучение и системное ведение соцсетей.</p>
+              </div>
+              <div class="s3-insight">
+                <h4>Эмоциональная точка входа в воронку</h4>
+                <p>Первичный контакт школьника с образовательной платформой сегодня происходит через контент в соцсетях. Первое впечатление и доверие к продукту формируются через эмоциональный отклик на личность преподавателя ещё до перехода на сайт.</p>
+              </div>
+            </div>
+
+            <div class="s3-reels-wrap">
+              <div class="s3-reels-label">Референсы контента преподавателей</div>
+              <div class="reels-grid">
+                <figure class="reel-frame">
+                  <video src="assets/reel-1.mp4" poster="assets/reel-1-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Пример ролика №1"></video>
+                </figure>
+                <figure class="reel-frame">
+                  <video src="assets/reel-2.mp4" poster="assets/reel-2-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Пример ролика №2"></video>
+                </figure>
+                <figure class="reel-frame">
+                  <video src="assets/reel-3.mp4" poster="assets/reel-3-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Пример ролика №3"></video>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 04: CONTENT STRATEGY & NEOFAMILY SHOWCASE ==================== -->
+        <section class="slide" data-title="Контентная стратегия и синергия с ИИ" aria-label="Контентная стратегия: синергия преподавателя и ИИ-продуктов">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Контентная стратегия: <span class="hl">преподаватель + ИИ-продукты</span></h2>
+              <p class="lead">Совмещение сильной предметной подачи преподавателей с интерактивными ИИ-тренажёрами кратно ускоряет органический рост.</p>
+            </div>
+          </div>
+
+          <div class="s4-layout">
+            <div class="s4-case">
+              <div class="s4-case-head">
+                <div>
+                  <div class="s4-case-kicker">Кейс-ориентир синергии</div>
+                  <div class="s4-case-title">NeoFamily</div>
+                </div>
+                <div class="s4-case-badge">
+                  <strong>+276,8%</strong>
+                  <span>260 млн ₽ · II кв. 2026</span>
+                </div>
+              </div>
+
+              <div class="s4-media-pair">
+                <figure class="s4-fig">
+                  <div class="s4-frame"><img src="assets/neofamily-app.png" alt="Приложение Лаборатория NeoFamily"></div>
+                  <figcaption>Приложение «Лаборатория NeoFamily»</figcaption>
+                </figure>
+                <figure class="s4-fig">
+                  <div class="s4-frame"><video src="assets/neofamily-demo.mp4" poster="assets/neofamily-demo-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Интерактивный ИИ-разбор темы"></video></div>
+                  <figcaption>Интерактивный ИИ-разбор темы</figcaption>
+                </figure>
+              </div>
+
+              <ul class="list">
+                <li><strong>Переупаковка обучения в продукт:</strong> учебные блоки по химии и биологии переведены в ИИ-тренажёры и собственное приложение.</li>
+                <li><strong>Сквозная интеграция в контент:</strong> преподаватели показывают тренажёры в каждом ролике и на вебинарах — это даёт виральный интерес и конверсию.</li>
+              </ul>
+            </div>
+
+            <div class="s4-right">
+              <div class="card s4-ailab">
+                <div>
+                  <div class="kicker">Адаптация в «99 баллов»</div>
+                  <h3>AI-LAB и платформа</h3>
+                  <p>Создаём интерактивные 2D/3D-модели и предметные тренажёры на базе ИИ — встраиваем их как в курсы, так и в публичные ролики преподавателей.</p>
+                  <span class="s4-ailab-stat">Проведены 3 рабочие сессии с преподавателями</span>
+                </div>
+                <img src="assets/brand/obj-1.png" alt="Урок физики на платформе 99 баллов">
+              </div>
+
+              <div class="card is-white s4-funnel">
+                <h3>Двухуровневая воронка и рубрикатор</h3>
+                <div class="s4-flow-row">
+                  <div class="s4-flow-box">
+                    <strong>TikTok · Reels · Shorts</strong>
+                    <span>Широкий охват и эмоции (свой формат под каждый предмет)</span>
+                  </div>
+                  <div class="s4-flow-arrow" aria-hidden="true">→</div>
+                  <div class="s4-flow-box">
+                    <strong>Telegram · ВКонтакте</strong>
+                    <span>Удержание, показ ИИ-тренажёров и конверсия в заявки</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s4-std">
+                <div>
+                  <strong>Редакционные стандарты ГК «Просвещение»</strong>
+                  <span>Прикладная польза, визуальная культура поколений Z / Альфа, обязательная предмодерация новых форматов.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 05: MARKET MOTIVATION VARIANTS & A/B TEST ==================== -->
+        <section class="slide" data-title="Бенчмарки ФОТ и архитектура A/B-теста" aria-label="Рыночные ориентиры мотивации и архитектура A/B-теста">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Мотивация в рынке и <span class="hl">архитектура A/B-теста</span></h2>
+            </div>
+          </div>
+
+          <div class="s5-market-wrap">
+            <div class="s5-band-label">Варианты вознаграждения на рынке · зависят от масштаба аудитории и выручки направления</div>
+            <div class="s5-market-grid">
+              <div class="s5-tier">
+                <div class="s5-tier-left">
+                  <span>Старт и средний сегмент</span>
+                  <div class="s5-tier-val">~200 тыс. ₽ + 10%</div>
+                </div>
+                <div class="s5-tier-right">Фикс + % от выручки для авторов с базой 3–10 тыс. подписчиков («Профиматика»)</div>
+              </div>
+
+              <div class="s5-tier-arrow"><b>→</b>рост<br>базы</div>
+
+              <div class="s5-tier is-top">
+                <div class="s5-tier-left">
+                  <span>Топ-преподаватели рынка</span>
+                  <div class="s5-tier-val">1 – 6 млн ₽ / мес</div>
+                </div>
+                <div class="s5-tier-right">Главные амбассадоры и драйверы выручки направлений («100балльный», «Умскул»)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s5-ab-label">Архитектура A/B-теста «99 баллов» · два источника формирования ядра (5–7 преподавателей)</div>
+          <div class="s5-ab">
+            <div class="card s5-ab-card">
+              <div class="s5-ab-head">
+                <h3>Контур A · Внутренние</h3>
+                <span class="s5-ab-count">3–4 чел.</span>
+              </div>
+              <ul class="list">
+                <li><strong>Доказанный путь рынка:</strong> большинство звёзд отрасли выросли внутри школ.</li>
+                <li><strong>Пилот по физике:</strong> рост с нуля до <strong>1 млн</strong> просмотров в октябре и <strong>2 млн</strong> в ноябре.</li>
+                <li><strong>Ограничение:</strong> без системного продюсирования остальные предметы не показали роста — закрываем командой CMO.</li>
+              </ul>
+            </div>
+
+            <div class="card is-green s5-ab-card">
+              <div class="s5-ab-head">
+                <h3>Контур B · Внешние</h3>
+                <span class="s5-ab-count">2–3 чел.</span>
+              </div>
+              <ul class="list">
+                <li><strong>Стартовая база:</strong> авторы ~10 тыс. подписчиков с готовым навыком в кадре и потенциалом роста.</li>
+                <li><strong>Целевой профиль:</strong> ~25 лет (до 30).</li>
+                <li><strong>Роль школы:</strong> даём готовую инфраструктуру — продюсирование, монтаж и AI-LAB.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s5-footer">
+            <strong>Сравниваем оба контура в единых метриках:</strong>
+            <span>Охваты &nbsp;→&nbsp; Прирост аудитории &nbsp;→&nbsp; Лиды &nbsp;→&nbsp; CAC / ДРР &nbsp;→&nbsp; Решение о масштабировании</span>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 06: MACRO ORG STRUCTURE (+ TEAM & TEACHER FOT) ==================== -->
+        <section class="slide" data-title="Целевая оргструктура и ресурсы" aria-label="Целевая организационная структура и ресурсы продвижения">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Целевая оргструктура и <span class="hl">ресурсы продвижения</span></h2>
+            </div>
+            <div class="s6-legend" aria-label="Статус укомплектования ролей">
+              <span class="s6-leg-pill is-in"><i class="s6-dot is-in"></i>Уже в команде</span>
+              <span class="s6-leg-pill is-hire"><i class="s6-dot is-hire"></i>Нанимаем в проект</span>
+            </div>
+          </div>
+
+          <div class="s6-macro" aria-label="Макроуровневая оргструктура проекта">
+            <div class="s6-block is-green">
+              <div class="s6-block-head">
+                <div>
+                  <div class="s6-block-role">Продукт и прямое подчинение</div>
+                  <h3>CPO — Алмаз</h3>
+                </div>
+                <span class="s6-tag is-in"><i class="s6-dot is-in"></i>В команде</span>
+              </div>
+              <div class="s6-chips">
+                <span class="s6-chip"><i class="s6-dot is-in"></i>3–4 внутренних преподавателя <span class="s6-chip-lbl">· в команде</span></span>
+                <span class="s6-chip is-hire"><i class="s6-dot is-hire"></i>2–3 внешних преподавателя <span class="s6-chip-lbl">· найм</span></span>
+              </div>
+            </div>
+
+            <div class="s6-conn" aria-hidden="true">↔</div>
+
+            <div class="s6-block is-hub">
+              <span class="s6-tag is-hire"><i class="s6-dot is-hire"></i>Найм</span>
+              <h3>Проджект-менеджер</h3>
+              <div class="s6-hub-sub">Объединяет работу преподавателей, команды продвижения и трекинг A/B-теста</div>
+            </div>
+
+            <div class="s6-conn" aria-hidden="true">↔</div>
+
+            <div class="s6-block is-gray">
+              <div class="s6-block-head">
+                <div>
+                  <div class="s6-block-role">Заказчик контента и продвижение</div>
+                  <h3>CMO — Арслан</h3>
+                </div>
+                <span class="s6-tag is-in"><i class="s6-dot is-in"></i>В команде</span>
+              </div>
+              <div class="s6-chips">
+                <span class="s6-chip is-hire"><i class="s6-dot is-hire"></i>Продюсер</span>
+                <span class="s6-chip is-hire"><i class="s6-dot is-hire"></i>Рилсмейкер</span>
+                <span class="s6-chip is-hire"><i class="s6-dot is-hire"></i>СММ-специалист</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="s6-table-title"><i class="s6-dot is-hire"></i>Позиции продвижения под найм (новый ФОТ · возможен шеринг в ГК)</div>
+          <div class="table-wrap s6-table">
+            <table class="data-table" aria-label="Роли, зоны ответственности и ФОТ команды продвижения">
+              <thead>
+                <tr>
+                  <th style="width: 21%;">Роль</th>
+                  <th style="width: 44%;">Зона ответственности</th>
+                  <th style="width: 21%;">Мотивация</th>
+                  <th class="num" style="width: 14%;">ФОТ / мес</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-lilac">
+                  <th scope="row">Проджект-менеджер</th>
+                  <td>Ежедневная работа с 5–7 преподавателями, синхронизация CPO и CMO, контроль графиков, предмодерации и метрик A/B-теста</td>
+                  <td>Фикс + KPI ритма и плана</td>
+                  <td class="num"><strong>100–150 тыс. ₽*</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">Продюсер</th>
+                  <td>Позиционирование эксперта, тематический план, сценарии роликов и стандарты ToV</td>
+                  <td>KPI в проработке</td>
+                  <td class="num">~100 тыс. ₽</td>
+                </tr>
+                <tr>
+                  <th scope="row">Рилсмейкер</th>
+                  <td>Идеи роликов, организация съёмок и монтаж коротких вертикальных видео</td>
+                  <td>Фикс + KPI охватов</td>
+                  <td class="num">100–150 тыс. ₽</td>
+                </tr>
+                <tr>
+                  <th scope="row">СММ-специалист</th>
+                  <td>Ведение Telegram и ВКонтакте, лидогенерация, выполнение плана по выручке канала</td>
+                  <td>Фикс + KPI лидов</td>
+                  <td class="num">60–100 тыс. ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="s6-budget-row">
+            <div class="s6-total">ФОТ команды (4 роли): 360–500 тыс. ₽ / мес</div>
+            <div class="s6-teachers-fot">
+              <span><strong>+ ФОТ преподавателей (5–7 чел.):</strong> фикс по грейдам + KPI охватов / % с продаж</span>
+              <span class="s6-note-small">* ориентир по проджекту · возможен шеринг в ГК</span>
+            </div>
+          </div>
+
+          <div class="s6-merge-note">
+            <strong>Вероятный сценарий запуска:</strong> объединение позиций <strong>проджект-менеджера и продюсера</strong> в одну роль с совокупным ФОТ <strong>~170 тыс. ₽/мес</strong> (итого ФОТ команды: 330–420 тыс. ₽/мес).
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 07: TWO-STAGE CONTRACT & MOTIVATION (ULTRA-CLEAN) ==================== -->
+        <section class="slide" data-title="Двухэтапное оформление и мотивация" aria-label="Двухэтапная схема оформления и мотивация">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">Двухэтапное оформление</span> (ИП) и мотивация</h2>
+              <p class="lead">Два последовательных договора ИП: сначала проверка в тесте с фиксацией условий перехода, затем годовой контракт с сильнейшими.</p>
+            </div>
+          </div>
+
+          <div class="s7-table-wrap">
+            <table class="s7-table" aria-label="Сравнение этапов оформления">
+              <thead>
+                <tr>
+                  <th class="is-param">Параметр</th>
+                  <th>Этап 1 · Договор №1 (Тест)<small>3 месяца · временный договор ИП</small></th>
+                  <th class="is-stage2">Этап 2 · Договор №2 (Основной)<small>от 1 года · долгосрочный договор ИП</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Обязанности</th>
+                  <td>Только контент для соцсетей <strong>(учебные занятия не ведутся)</strong></td>
+                  <td class="is-stage2"><strong>Медиаконтент</strong> (ключевая часть) + учебные занятия (меньшая часть)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Вознаграждение</th>
+                  <td>Грейд + бонус за суммарные охваты (и/или % с продаж)</td>
+                  <td class="is-stage2">Фикс по грейду + бонус за охваты + <strong>6% / 8% / 10% с продаж</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">Права и защита</th>
+                  <td><strong>Фиксация условий перехода на год</strong> сразу в 1-м договоре</td>
+                  <td class="is-stage2">Полное отчуждение контента · эксклюзив · <strong>non-compete 3 года + штраф</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="s7-formula" aria-label="Формула мотивации из трёх составляющих">
+            <div class="s7-pill-card">
+              <div class="s7-pill-num">Фикс · Грейд 3/2/1</div>
+              <p>Базовая ставка по внутренним параметрам компании</p>
+            </div>
+            <div class="s7-plus" aria-hidden="true">+</div>
+            <div class="s7-pill-card">
+              <div class="s7-pill-num">Бонус за охваты</div>
+              <p>KPI суммарных охватов за период по контент-плану</p>
+            </div>
+            <div class="s7-plus" aria-hidden="true">+</div>
+            <div class="s7-pill-card is-green">
+              <div class="s7-pill-num">6% / 8% / 10%</div>
+              <p>Процент с фактических оплат по когорте (по Приложению)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 08: MOTIVATION & TEACHER GRADES ==================== -->
+        <section class="slide" data-title="Мотивация и грейды преподавателей" aria-label="Мотивация и грейды преподавателей">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">Мотивация</span> и грейды преподавателей</h2>
+              <p class="lead">Три грейда мотивации: фиксированная часть, переменная за целевые охваты и процент от фактических оплат когорты.</p>
+            </div>
+          </div>
+
+          <div class="sm-table-wrap">
+            <table class="sm-table" aria-label="Матрица трёх грейдов преподавателей">
+              <thead>
+                <tr>
+                  <th style="width: 14%;">Грейд</th>
+                  <th style="width: 28%;">Критерии и этап работы</th>
+                  <th style="width: 26%;">Фикс и бонус за охваты</th>
+                  <th style="width: 14%;">% с продаж</th>
+                  <th style="width: 18%;">Роль в проекте</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Грейд 3</th>
+                  <td>Стартовый уровень · вход в 3-месячный тест и первичная раскачка соцсетей</td>
+                  <td>Базовая ставка по параметрам компании + KPI целевых охватов за период</td>
+                  <td><span class="sm-pct">6%</span></td>
+                  <td>Тестирование и набор базы</td>
+                </tr>
+                <tr>
+                  <th scope="row">Грейд 2</th>
+                  <td>Подтверждённая динамика охватов, стабильный выпуск (~30 роликов/мес) и поток лидов</td>
+                  <td>Повышенная ставка / KPI охватов по утверждённому контент-плану</td>
+                  <td><span class="sm-pct">8%</span></td>
+                  <td>Основной автор предмета</td>
+                </tr>
+                <tr class="is-top">
+                  <th scope="row">Грейд 1</th>
+                  <td>Высокие охваты, сильное удержание когорты и масштаб выручки направления</td>
+                  <td>Максимальный KPI медийного вклада в пределах потолка фонда</td>
+                  <td><span class="sm-pct">10%</span></td>
+                  <td>Флагман и драйвер выручки</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 09: SOCIAL CHANNELS & CONTENT RIGHTS (ULTRA-CLEAN) ==================== -->
+        <section class="slide" data-title="Взаимодействие с контентом и права на соцсети" aria-label="Взаимодействие с контентом и права на соцсети">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Работа с соцсетями и <span class="hl">права на контент</span></h2>
+              <p class="lead">На рынке существуют две модели работы с каналами преподавателей — у каждой свои риски. Мы оценили обе и выбрали амбассадорский подход с юридической защитой и работой на двух площадках.</p>
+            </div>
+          </div>
+
+          <div class="s8-sec-label">Сравнение двух моделей на рынке и оценка рисков</div>
+          <div class="s8-choice">
+            <div class="s8-opt">
+              <div class="s8-opt-head"><span class="s8-mark is-no">×</span>Модель 1 · Выкуп или только каналы школы</div>
+              <p><strong>Суть:</strong> преподаватель отчуждает свой канал или работает как наёмный автор только на аккаунты школы.</p>
+              <p><strong>Риск:</strong> отрезаем большую часть сильных кандидатов, теряем стартовые охваты базы; полный выкуп канала слишком дорог.</p>
+            </div>
+
+            <div class="s8-opt is-chosen">
+              <div class="s8-opt-head"><span class="s8-mark is-yes">✓</span>Модель 2 · Амбассадорская (как «100балльный репетитор»)</div>
+              <p><strong>Суть:</strong> автор ставит нашу айдентику и ссылки на свой канал, ведёт его с нашей командой и дублирует контент на площадки школы.</p>
+              <p><strong>Риск и защита:</strong> риск ухода вместе с каналом закрыт контрактом <strong>от 1 года + non-compete 3 года + крупным штрафом</strong>.</p>
+            </div>
+          </div>
+
+          <div class="s8-sec-label">Как выбранная модель работает на практике · два инструмента</div>
+          <div class="s8-split">
+            <div class="s8-pane is-gray">
+              <div class="s8-pane-num">Инструмент 01</div>
+              <h3>Личные соцсети преподавателя</h3>
+              <ul class="list">
+                <li><strong>Канал и старый контент</strong> остаются за преподавателем.</li>
+                <li>Публикации по контент-плану с айдентикой и ссылками на «99 баллов».</li>
+                <li>Мгновенный охват текущей базы и измеримая основа KPI.</li>
+              </ul>
+            </div>
+
+            <div class="s8-pane is-white">
+              <div class="s8-pane-num">Инструмент 02</div>
+              <h3>Корпоративные соцсети компании</h3>
+              <ul class="list">
+                <li><strong>100% отчуждение прав</strong> на весь созданный контент — свободное дублирование и масштабирование.</li>
+                <li><strong>Уникальные видео и коллаборации</strong> специально под аккаунты «99 баллов».</li>
+                <li>Объём фиксируется ежемесячно в <strong>Ежемесячном задании</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 09: WIDE OUTREACH & DATABASE 671 ==================== -->
+        <section class="slide" data-title="Широкий аутрич и база кандидатов" aria-label="Широкий аутрич и база кандидатов">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">Широкий аутрич</span> и база кандидатов</h2>
+            </div>
+            <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1pLRwchS597weAZIIwrlqXDEg0ER1ZbbxzfQY8pNq3hI/edit?gid=106#gid=106" target="_blank" rel="noopener noreferrer">
+              Таблица кандидатов
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="s9-funnel">
+            <div class="s9-step">
+              <div class="s9-step-val">671 кандидат</div>
+              <div class="s9-step-lbl">первичная база профилей + доп. поиск по рынку</div>
+            </div>
+            <div class="s9-step">
+              <div class="s9-step-val">9–11 декабря</div>
+              <div class="s9-step-lbl">аутрич и сбор откликов через HR «99 баллов»</div>
+            </div>
+            <div class="s9-step">
+              <div class="s9-step-val">Собеседования</div>
+              <div class="s9-step-lbl">отбор кандидатов и согласование договора</div>
+            </div>
+            <div class="s9-step">
+              <div class="s9-step-val">Тест 3 мес</div>
+              <div class="s9-step-lbl">проверка на контенте с января по Договору №1</div>
+            </div>
+            <div class="s9-step is-green">
+              <div class="s9-step-val">3–4 в апр–мае</div>
+              <div class="s9-step-lbl">отбор сильнейших на годовой контракт 2027–2028</div>
+            </div>
+          </div>
+
+          <div class="s9-tables">
+            <div class="s9-col">
+              <div class="s9-col-title">Сегментация базы по аудитории</div>
+              <div class="table-wrap s9-aud">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Подписчики</th>
+                      <th>Роль в воронке</th>
+                      <th class="num">Профилей</th>
+                      <th class="num">Доля</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">100 000+</th><td>Выборочная оценка (высокий чек)</td><td class="num">19</td><td class="num">2,8%</td></tr>
+                    <tr class="is-green"><th scope="row">30 000 – 100 000</th><td>Медийные авторы (проверка эксклюзива)</td><td class="num"><strong>33</strong></td><td class="num">4,9%</td></tr>
+                    <tr class="is-green"><th scope="row">10 000 – 30 000</th><td><strong>Целевое ядро:</strong> навык в кадре + потенциал</td><td class="num"><strong>71</strong></td><td class="num">10,6%</td></tr>
+                    <tr class="is-green"><th scope="row">3 000 – 10 000</th><td>Перспективные авторы на раннем росте</td><td class="num"><strong>79</strong></td><td class="num">11,8%</td></tr>
+                    <tr><th scope="row">Менее 3 000</th><td>Резерв — точечная оценка подачи</td><td class="num">469</td><td class="num">69,9%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="s9-col">
+              <div class="s9-col-title">Распределение по предметам</div>
+              <div class="table-wrap s9-subj">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Предмет</th>
+                      <th style="width: 34%;">Всего</th>
+                      <th class="num">ЕГЭ/ОГЭ</th>
+                      <th class="num">10k+</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Математика</th><td><div class="bar-cell"><span class="mini-bar" style="width: 118px;"></span><span>141</span></div></td><td class="num">63</td><td class="num">37</td></tr>
+                    <tr><th scope="row">Русский язык</th><td><div class="bar-cell"><span class="mini-bar" style="width: 59px;"></span><span>70</span></div></td><td class="num">40</td><td class="num">21</td></tr>
+                    <tr><th scope="row">Химия</th><td><div class="bar-cell"><span class="mini-bar" style="width: 53px;"></span><span>63</span></div></td><td class="num">24</td><td class="num">16</td></tr>
+                    <tr><th scope="row">Обществознание</th><td><div class="bar-cell"><span class="mini-bar" style="width: 43px;"></span><span>51</span></div></td><td class="num">45</td><td class="num">6</td></tr>
+                    <tr><th scope="row">Биология</th><td><div class="bar-cell"><span class="mini-bar" style="width: 41px;"></span><span>49</span></div></td><td class="num">26</td><td class="num">8</td></tr>
+                    <tr><th scope="row">История</th><td><div class="bar-cell"><span class="mini-bar" style="width: 39px;"></span><span>46</span></div></td><td class="num">30</td><td class="num">10</td></tr>
+                    <tr><th scope="row">Информатика</th><td><div class="bar-cell"><span class="mini-bar" style="width: 39px;"></span><span>46</span></div></td><td class="num">36</td><td class="num">3</td></tr>
+                    <tr><th scope="row">Физика</th><td><div class="bar-cell"><span class="mini-bar" style="width: 34px;"></span><span>40</span></div></td><td class="num">26</td><td class="num">4</td></tr>
+                    <tr><th scope="row">География</th><td><div class="bar-cell"><span class="mini-bar" style="width: 21px;"></span><span>25</span></div></td><td class="num">9</td><td class="num">3</td></tr>
+                    <tr><th scope="row">Английский язык</th><td><div class="bar-cell"><span class="mini-bar" style="width: 15px;"></span><span>18</span></div></td><td class="num">5</td><td class="num">2</td></tr>
+                    <tr><th scope="row">Литература</th><td><div class="bar-cell"><span class="mini-bar" style="width: 11px;"></span><span>13</span></div></td><td class="num">13</td><td class="num">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: PROJECT ECONOMICS (2027-2030) ==================== -->
+        <section class="slide" data-title="Экономика проекта 2027–2030" aria-label="Экономика проекта 2027–2030">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">Экономика проекта</span> 2027–2030</h2>
+              <p class="lead">Рост базы подписчиков медийных преподавателей — ключевой драйвер выручки: первичное влияние начинается с апреля, основной эффект приходится на второе полугодие 2027 года.</p>
+            </div>
+          </div>
+
+          <div class="se-kpis">
+            <div class="se-kpi is-green">
+              <div class="se-kpi-val">716,8 млн ₽</div>
+              <div class="se-kpi-lbl">выручка за 4 года (<strong>25,4%</strong> компании · <strong>30,3%</strong> B2C; рост в <strong>17,7×</strong>)</div>
+            </div>
+            <div class="se-kpi is-lilac">
+              <div class="se-kpi-val">46,8 тыс. лидов</div>
+              <div class="se-kpi-lbl">касание контентом и доп. приток через <strong>брендовый спрос</strong> · <strong>5 776</strong> учеников (<strong>23% → 76%</strong> лидов)</div>
+            </div>
+            <div class="se-kpi">
+              <div class="se-kpi-val">168,7 млн ₽</div>
+              <div class="se-kpi-lbl">фонд оплаты за 4 года (<strong>23,5%</strong> выручки; окупаемость <strong>1,15× → 5,18×</strong>, ср. <strong>4,25×</strong>)</div>
+            </div>
+          </div>
+
+          <div class="se-main">
+            <div class="se-pnl-wrap">
+              <table class="se-pnl" aria-label="Финансовые и операционные показатели проекта 2027–2030">
+                <thead>
+                  <tr>
+                    <th>Показатель</th>
+                    <th>2027</th>
+                    <th>2028</th>
+                    <th>2029</th>
+                    <th>2030</th>
+                    <th>Итого / Ср.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-green">
+                    <th scope="row">Выручка проекта, млн&nbsp;₽</th>
+                    <td>20,0</td><td>105,6</td><td>237,0</td><td>354,2</td><td>716,8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Доля в выручке компании / B2C</th>
+                    <td>12,9% <small>/ 15,4%</small></td><td>22,4% <small>/ 25,3%</small></td><td>26,6% <small>/ 30,6%</small></td><td>27,2% <small>/ 34,1%</small></td><td><strong>25,4%</strong> <small>/ 30,3%</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Лиды (контент + бренд), тыс. (доля)</th>
+                    <td>2,9 <small>(23%)</small></td><td>8,3 <small>(50%)</small></td><td>16,3 <small>(65%)</small></td><td>19,2 <small>(76%)</small></td><td><strong>46,8</strong> <small>(59%)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Конверсия лида в продажу</th>
+                    <td>9,5%</td><td>11,5%</td><td>12,5%</td><td>13,0%</td><td><strong>12,3%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Новые ученики ядра ОГЭ/ЕГЭ, чел.</th>
+                    <td>280</td><td>957</td><td>2 038</td><td>2 501</td><td><strong>5 776</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Выручка на 1 ученика, тыс.&nbsp;₽</th>
+                    <td>71,6</td><td>110,4</td><td>116,3</td><td>141,6</td><td><strong>124,1</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Фонд оплаты, млн&nbsp;₽ (доля)</th>
+                    <td>17,4 <small>(86,7%)</small></td><td>31,8 <small>(30,1%)</small></td><td>51,3 <small>(21,6%)</small></td><td>68,3 <small>(19,3%)</small></td><td><strong>168,7</strong> <small>(23,5%)</small></td>
+                  </tr>
+                  <tr class="is-strong">
+                    <th scope="row">Окупаемость (Выручка / Фонд)</th>
+                    <td>1,15×</td><td>3,33×</td><td>4,62×</td><td>5,18×</td><td>4,25×</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="se-channels">
+              <div class="se-ch-title">Структура выручки по 6 каналам (716,8&nbsp;млн&nbsp;₽)</div>
+              <div class="se-ch-list">
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>1. Привлечение ядра ОГЭ/ЕГЭ</span><strong>370,2 млн ₽<small>51,6%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>2. Рост чека, пакета и сроков</span><strong>99,1 млн ₽<small>13,8%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill is-cross" style="width: 27%;"></div></div>
+                </div>
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>3. 1–8 классы</span><strong>83,1 млн ₽<small>11,6%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill is-cross" style="width: 22%;"></div></div>
+                </div>
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>4. Удержание и переходы ядра</span><strong>66,3 млн ₽<small>9,2%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill is-cross" style="width: 18%;"></div></div>
+                </div>
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>5. Олимпиады</span><strong>50,8 млн ₽<small>7,1%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill" style="width: 14%;"></div></div>
+                </div>
+                <div class="se-ch-row">
+                  <div class="se-ch-head"><span>6. IT Kids</span><strong>47,3 млн ₽<small>6,6%</small></strong></div>
+                  <div class="se-ch-track"><div class="se-ch-fill is-cross" style="width: 13%;"></div></div>
+                </div>
+              </div>
+              <div class="se-ch-note">Расчёт ведётся внутри B2C без баз ГК «Просвещение» (каналы ГК на <strong>302,1&nbsp;млн&nbsp;₽</strong> в 2030 г. сохранены без двойного счёта).</div>
+            </div>
+          </div>
+
+          <div class="se-foot">
+            <div class="se-foot-card"><strong>Динамика 2027 года:</strong> первичное влияние на воронку начинается <strong>с апреля</strong>, основной вклад — во <strong>2-м полугодии 2027 г.</strong> (август–декабрь дают <strong>64,1%</strong> годовой выручки — <strong>12,9&nbsp;млн&nbsp;₽</strong>; пик сентябрь–ноябрь <strong>8,4&nbsp;млн&nbsp;₽</strong>). &nbsp;·&nbsp; <strong>Маржинальность:</strong> расчётная маржинальная прибыль проекта за 4 года — <strong>292,5&nbsp;млн&nbsp;₽</strong> (маржа <strong>40,8%</strong> против <strong>34,6%</strong> по B2C).</div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: LAUNCH PLAN & 5 STEPS ==================== -->
+        <section class="slide" data-title="План запуска и 5 шагов" aria-label="План запуска и следующие шаги">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2><span class="hl">План запуска</span> и следующие шаги</h2>
+            </div>
+          </div>
+
+          <div class="s10-steps">
+            <div class="s10-row">
+              <span class="s10-num">01</span>
+              <h4>Широкий аутрич и сбор откликов</h4>
+              <p>Отбор на 1-е касание через HR «99 баллов», расширение поиска, срез ожиданий и формирование пула на собеседования.</p>
+              <div class="s10-when">9–11 декабря</div>
+            </div>
+            <div class="s10-row">
+              <span class="s10-num">02</span>
+              <h4>Собеседования и оценка кандидатов</h4>
+              <p>Проведение интервью с откликнувшимися преподавателями, разбор данных по аудитории и отбор шорт-листа в тест.</p>
+              <div class="s10-when">Середина декабря</div>
+            </div>
+            <div class="s10-row">
+              <span class="s10-num">03</span>
+              <h4>Защита финальной мотивации и экономики</h4>
+              <p>Калибровка 3 грейдов (6% / 8% / 10%), защита финальной экономики и бюджета ФОТ команды и преподавателей.</p>
+              <div class="s10-when">Декабрь 2026</div>
+            </div>
+            <div class="s10-row">
+              <span class="s10-num">04</span>
+              <h4>Параллельное согласование договоров ИП</h4>
+              <p>Последовательно: сначала первичный Договор №1 (тест 3 мес), затем Договор №2 (годовой). Целевой ориентир — оформление в декабре.</p>
+              <div class="s10-when">Параллельно в декабре</div>
+            </div>
+            <div class="s10-row is-launch">
+              <span class="s10-num">05</span>
+              <h4>Запуск теста с преподавателями</h4>
+              <p>Старт 3-месячного контентного теста с января, запуск команды продвижения и перевод 3–4 сильнейших на годовой контракт в мае.</p>
+              <div class="s10-when">С января 2027</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: APPROVALS ==================== -->
+        <section class="slide" data-title="Что просим согласовать" aria-label="Что просим согласовать">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="slide-head">
+            <div>
+              <h2>Что просим <span class="hl">согласовать</span></h2>
+              <p class="lead">Два ключевых решения для запуска найма команды и перехода к переговорам с кандидатами уже в декабре.</p>
+            </div>
+          </div>
+
+          <div class="s13-grid">
+            <div class="s13-card is-lilac">
+              <div class="s13-head">
+                <span class="s13-num">01</span>
+                <span class="s13-tag">Подготовка команды · выход с января</span>
+              </div>
+              <h3>Запуск вакансий и подготовки к найму команды проекта</h3>
+              <div class="s13-roles">
+                <span class="s13-role">Project Manager</span>
+                <span class="s13-role">Продюсер</span>
+                <span class="s13-role">Рилсмейкер</span>
+                <span class="s13-role">SMM-специалист</span>
+              </div>
+              <ul class="list">
+                <li><strong>Старт подбора сейчас:</strong> открываем вакансии и проводим отбор в декабре для выхода команды с января 2027.</li>
+                <li><strong>Гибкий сценарий:</strong> возможно объединение Project Manager и продюсера в одну роль (~170&nbsp;тыс.&nbsp;₽/мес; итого ФОТ <span style="white-space: nowrap;">330–420&nbsp;тыс.&nbsp;₽/мес).</span></li>
+              </ul>
+            </div>
+
+            <div class="s13-card is-green">
+              <div class="s13-head">
+                <span class="s13-num">02</span>
+                <span class="s13-tag">Защита кейса · работа с кандидатами</span>
+              </div>
+              <h3>Согласование общего кейса, продолжение аутрича и выход с мотивацией</h3>
+              <ul class="list">
+                <li><strong>Общая модель проекта:</strong> параллельный A/B-тест внутреннего и внешнего контуров, амбассадорская работа с соцсетями и 2-этапное оформление (ИП).</li>
+                <li><strong>Широкий аутрич через HR:</strong> продолжение активной рассылки по базе 671 кандидата и формирование шорт-листа на собеседования.</li>
+                <li><strong>Выход с мотивацией:</strong> обсуждение с кандидатами условий 3-месячного теста и сетки грейдов (6% / 8% / 10%) для фиксации договорённостей в декабре.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="s13-foot">
+            <strong>Цель согласования:</strong> синхронно открыть подбор команды под январь и перевести диалог с кандидатами к финальным условиям и оформлению в декабре.
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 14: CLOSING / LAUNCHING TODAY ==================== -->
+        <section class="slide" data-title="Уже в работе: старт рассылки сегодня" aria-label="Старт рассылки кандидатам сегодня">
+          <div class="slide-top">
+            <div class="brand-lockup">
+              <img class="brand-logo-99" src="assets/brand/logo-1.svg" alt="99 баллов">
+              <span class="brand-sep" aria-hidden="true"></span>
+              <span class="brand-prosv"><img src="assets/brand/logo-3.svg" alt="ГК Просвещение">ГК «Просвещение»</span>
+            </div>
+          </div>
+
+          <div class="s14-hero">
+            <svg class="s14-scene" viewBox="0 0 720 720" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="s14Glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#EDDCFF" stop-opacity="0.72"/>
+                  <stop offset="62%" stop-color="#EDDCFF" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#EDDCFF" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="s14Trail" x1="60" y1="620" x2="415" y2="310" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#B993F0" stop-opacity="0.08"/>
+                  <stop offset="45%" stop-color="#A67AE8" stop-opacity="0.52"/>
+                  <stop offset="100%" stop-color="#7B4FC2" stop-opacity="0.88"/>
+                </linearGradient>
+                <linearGradient id="planeLeftWing" x1="335" y1="245" x2="625" y2="150" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F3E8FF"/>
+                </linearGradient>
+                <linearGradient id="planeRightWing" x1="468" y1="312" x2="625" y2="150" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E8D2FF"/>
+                  <stop offset="100%" stop-color="#D4B0FA"/>
+                </linearGradient>
+                <linearGradient id="planeInner" x1="428" y1="300" x2="618" y2="156" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8A5CE0"/>
+                  <stop offset="100%" stop-color="#6A3EB8"/>
+                </linearGradient>
+                <linearGradient id="planeUnder" x1="446" y1="358" x2="495" y2="305" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4A2785"/>
+                  <stop offset="100%" stop-color="#6137A8"/>
+                </linearGradient>
+                <filter id="planeShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="14"/>
+                </filter>
+              </defs>
+
+              <!-- Ambient brand orbit matching cover -->
+              <ellipse cx="495" cy="255" rx="285" ry="178" transform="rotate(-24 495 255)" fill="#FFFFFF" opacity="0.94"/>
+              <circle cx="490" cy="240" r="185" fill="url(#s14Glow)"/>
+
+              <!-- Graceful dashed flight trail with playful loop -->
+              <path d="M 42 622 C 155 612, 232 542, 214 484 C 196 426, 128 450, 156 502 C 184 554, 294 456, 396 334"
+                    stroke="url(#s14Trail)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 11"/>
+
+              <!-- Soft elevated shadow -->
+              <ellipse cx="478" cy="408" rx="108" ry="18" transform="rotate(-21 478 408)" fill="#5F3A99" opacity="0.12" filter="url(#planeShadow)"/>
+
+              <!-- Paper airplane (exact origami facets flying up-right) -->
+              <g>
+                <!-- Deepest underside tuck -->
+                <polygon points="622,152 448,358 486,314" fill="url(#planeUnder)"/>
+                <!-- Inner left fuselage crease -->
+                <polygon points="622,152 426,296 448,358" fill="url(#planeInner)"/>
+                <!-- Top-left sunlit wing -->
+                <polygon points="622,152 332,248 426,296" fill="url(#planeLeftWing)" stroke="#E3CEFC" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Right lower wing -->
+                <polygon points="622,152 470,308 552,352" fill="url(#planeRightWing)" stroke="#D4B2FA" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Crisp highlight creases -->
+                <line x1="622" y1="152" x2="426" y2="296" stroke="#FFFFFF" stroke-width="1.8" opacity="0.9"/>
+                <line x1="622" y1="152" x2="470" y2="308" stroke="#FFFFFF" stroke-width="1.4" opacity="0.65"/>
+              </g>
+
+              <!-- 99 ballov signature 4-point sparkles -->
+              <path d="M532 96C536 113 540 117 557 121C540 125 536 129 532 146C528 129 524 125 507 121C524 117 528 113 532 96Z" fill="#D5B3FA"/>
+              <path d="M626 266C629 278 632 281 644 284C632 287 629 290 626 302C623 290 620 287 608 284C620 281 623 278 626 266Z" fill="#BFE090"/>
+              <path d="M294 342C296.5 352 299 354.5 309 357C299 359.5 296.5 362 294 372C291.5 362 289 359.5 279 357C289 354.5 291.5 352 294 342Z" fill="#DEC4FD"/>
+            </svg>
+
+            <div class="s14-top-copy">
+              <div class="s14-live">
+                <span class="s14-live-dot" aria-hidden="true"></span>
+                Уже в работе · через HR «99 баллов»
+              </div>
+              <h2 class="s14-title">Начинаем <span class="hl">рассылку</span><br>кандидатам уже сегодня</h2>
+              <p class="s14-sub">Команда HR «99 баллов» уже подключена к аутричу. Максимально двигаем проект по воронке и договорам, чтобы <strong>начать запуск и первые затраты уже в декабре</strong>.</p>
+            </div>
+
+            <div class="s14-milestones">
+              <span class="s14-ms is-now"><strong>Сегодня</strong> · старт рассылки через HR</span>
+              <span class="s14-arrow" aria-hidden="true">→</span>
+              <span class="s14-ms"><strong>Декабрь</strong> · отбор, договоры и первые траты</span>
+              <span class="s14-arrow" aria-hidden="true">→</span>
+              <span class="s14-ms"><strong>Январь</strong> · выход команды и старт теста</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <nav class="toolbar" aria-label="Управление презентацией">
+    <button class="arrow" id="prev" aria-label="Предыдущий слайд">←</button>
+    <button class="arrow" id="next" aria-label="Следующий слайд">→</button>
+    <span class="hint">← → или пробел</span>
+    <button id="overviewBtn" aria-expanded="false" title="Список слайдов (G)">Слайды</button>
+    <button id="presentationMode" aria-pressed="false" title="Режим показа (F). Выход: Esc.">Режим показа</button>
+    <button id="printBtn">Печать / PDF</button>
+  </nav>
+
+  <button class="exit-presentation" id="exitPresentation" aria-label="Выйти из режима показа" title="Выйти из режима показа (Esc)" hidden>×</button>
+
+  <div class="overview-backdrop" id="overviewBackdrop" hidden>
+    <div class="overview-dialog" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="overview-head">
+        <h3 id="overviewTitle">Слайды</h3>
+        <button class="overview-close" id="overviewClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="overview-list" id="overviewList"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const deck = document.querySelector('.deck');
+      const frame = document.querySelector('.frame');
+      const viewport = document.querySelector('.viewport');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const toolbar = document.querySelector('.toolbar');
+      const presentationMode = document.getElementById('presentationMode');
+      const exitPresentation = document.getElementById('exitPresentation');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewBackdrop = document.getElementById('overviewBackdrop');
+      const overviewClose = document.getElementById('overviewClose');
+      const overviewList = document.getElementById('overviewList');
+      const printBtn = document.getElementById('printBtn');
+
+      let index = 0;
+      let presenting = false;
+      const pad = n => String(n).padStart(2, '0');
+
+      function buildOverview() {
+        overviewList.innerHTML = '';
+        slides.forEach((el, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'overview-item' + (i === index ? ' is-current' : '');
+          btn.innerHTML = `<span class="overview-num">${pad(i + 1)}</span><span class="overview-title">${el.dataset.title || ('Слайд ' + (i + 1))}</span>`;
+          btn.onclick = () => { show(i); toggleOverview(false); };
+          overviewList.appendChild(btn);
+        });
+      }
+
+      function fit() {
+        const s = getComputedStyle(viewport);
+        const w = viewport.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+        const h = viewport.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
+        const scale = Math.max(0.1, Math.min(w / 1600, h / 900));
+        frame.style.width = (1600 * scale) + 'px';
+        frame.style.height = (900 * scale) + 'px';
+        deck.style.transform = 'scale(' + scale + ')';
+      }
+
+      function syncVideos(activeSlide) {
+        slides.forEach(s => {
+          s.querySelectorAll('video').forEach(v => {
+            if (s === activeSlide) v.play().catch(() => {});
+            else v.pause();
+          });
+        });
+      }
+
+      function show(n) {
+        index = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((el, i) => {
+          const active = i === index;
+          el.classList.toggle('active', active);
+          el.setAttribute('aria-hidden', String(!active));
+        });
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        syncVideos(slides[index]);
+        try { history.replaceState(null, '', '#' + (index + 1)); } catch {}
+      }
+
+      function toggleOverview(open) {
+        if (open) buildOverview();
+        overviewBackdrop.hidden = !open;
+        overviewBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      function setPresentationMode(enabled) {
+        presenting = enabled;
+        document.body.classList.toggle('presentation-mode', presenting);
+        toolbar.hidden = presenting;
+        exitPresentation.hidden = !presenting;
+        presentationMode.setAttribute('aria-pressed', String(presenting));
+        if (presenting) {
+          toggleOverview(false);
+          viewport.focus({ preventScroll: true });
+        } else {
+          presentationMode.focus({ preventScroll: true });
+        }
+        fit();
+      }
+
+      prev.onclick = () => show(index - 1);
+      next.onclick = () => show(index + 1);
+      overviewBtn.onclick = () => toggleOverview(overviewBackdrop.hidden);
+      overviewClose.onclick = () => toggleOverview(false);
+      overviewBackdrop.onclick = e => { if (e.target === overviewBackdrop) toggleOverview(false); };
+      presentationMode.onclick = () => setPresentationMode(!presenting);
+      exitPresentation.onclick = () => setPresentationMode(false);
+      printBtn.onclick = () => window.print();
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!overviewBackdrop.hidden) { toggleOverview(false); return; }
+          if (presenting) { e.preventDefault(); setPresentationMode(false); return; }
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select,[contenteditable]')) return;
+        if (e.code === 'KeyF' || e.key.toLowerCase() === 'f') { e.preventDefault(); setPresentationMode(!presenting); return; }
+        if (e.code === 'KeyG' || e.key.toLowerCase() === 'g') { e.preventDefault(); toggleOverview(overviewBackdrop.hidden); return; }
+        if (!overviewBackdrop.hidden || e.target.matches('button,a')) return;
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(index + 1); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(index - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+      });
+
+      let touchX = null;
+      viewport.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      viewport.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 55) show(index + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
+
+      window.addEventListener('resize', fit);
+      window.addEventListener('hashchange', () => {
+        const n = Number(location.hash.slice(1));
+        if (Number.isInteger(n) && n >= 1 && n <= slides.length) show(n - 1);
+      });
+
+      const initial = Number(location.hash.slice(1));
+      show(Number.isInteger(initial) && initial >= 1 && initial <= slides.length ? initial - 1 : 0);
+      fit();
+    })();
+  </script>
+</body>
+</html>
